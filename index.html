@@ -326,21 +326,23 @@
 
         .result-section {
             background: linear-gradient(135deg, #f8f9fa, #e9ecef);
-            padding: 25px;
+            padding: 30px;
             border-radius: 15px;
-            margin-top: 20px;
+            margin: 20px 30px 30px;
             text-align: center;
+            border: 2px solid #dee2e6;
         }
 
         .result-score {
-            font-size: 2.5rem;
+            font-size: 2.2rem;
             font-weight: bold;
             color: #28a745;
         }
 
         .result-feedback {
             margin-top: 15px;
-            font-size: 1rem;
+            font-size: 1.1rem;
+            color: #333;
         }
 
         .time-expired {
@@ -382,7 +384,7 @@
         <div class="timer-section">
             <div class="question-counter" id="questionCounter">Pitanja: 0 / 14</div>
             <div class="timer">
-                ⏱️ <span id="timerDisplay">8:00</span>
+                ⏱️ <span id="timerDisplay">08:00</span>
             </div>
         </div>
 
@@ -398,16 +400,13 @@
         </div>
 
         <div id="resultSection" style="display: none;" class="result-section">
-            <div class="result-score" id="resultScore">0 / 0</div>
+            <div class="result-score" id="resultScore"></div>
             <div class="result-feedback" id="resultFeedback"></div>
         </div>
     </div>
 
     <script>
-        // ==================== BAZA PITANJA ====================
         const allQuestions = [
-            // --- PITANJA IZ Priprema_za_test_ADO_NET_2.docx (originalni poeni iz Veb_programiranje.html) ---
-            // 188 - DNS uloga
             { id: 188, text: "Заокружити исказ који описује улогу Domain Name Server-a:", type: "single", points: 1, options: [
                 "превођење имена домена у IP адресу",
                 "хостовање веб сајта",
@@ -415,12 +414,10 @@
                 "приказ динамичких веб страница"
             ], correct: 1 },
             
-            // 189 - Microsoft platforma
             { id: 189, text: "Једну од платформи за развој веб апликација развио је и Microsoft. Заокружити назив Microsoft-ове платформе за развој веб апликација:", type: "single", points: 1, options: [
                 "HTML", "JSP", "PHP", "ASP.NET"
             ], correct: 4 },
             
-            // 193 - Proxy server
             { id: 193, text: "Заокружити исказ који дефинише улогу Proxy сервера:", type: "single", points: 1, options: [
                 "Омогућава пренос датотека са удаљеног рачунара и ка удаљеном рачунару",
                 "Побољшава перформансе конекције, филтрира захтеве и прослеђује их на прави сервер",
@@ -428,17 +425,14 @@
                 "Хостује веб стране"
             ], correct: 2 },
             
-            // 196 - WCF servis
             { id: 196, text: "Заокружити један од понуђених типова сервиса који може бити хостован у конзолној или десктоп апликацији:", type: "single", points: 1, options: [
                 "ASMX", "RESTful", "WCF", "XML"
             ], correct: 3 },
             
-            // 197 - Skript jezici (višestruki izbor)
             { id: 197, text: "Заокружите број испред назива скрипт језика за израду динамичких веб страница:", type: "multiple", points: 2, options: [
                 "PHP", "jQuery", "ASP.NET", "JSP", "VBScript", "CSS", "HTML"
             ], correct: [1, 3, 4] },
             
-            // 199 - WSDL
             { id: 199, text: "Обележити шта од наведеног је дефинисано WSDL језиком (Web Services Description Language) (заокружити више понуђених одговора):", type: "multiple", points: 2, options: [
                 "Комуникациони интерфејс за веб сервис",
                 "Начин имплементације метода веб сервиса",
@@ -446,7 +440,6 @@
                 "Комуникациони протокол за веб сервис"
             ], correct: [1, 3] },
             
-            // 206 - Veb obrasci komponente
             { id: 206, text: "Веб обрасци могу да садрже различите типове компоненти. Редни број под којим је наведена категорија компоненти уписати на линију испред одговарајуће групе компоненти веб образаца:", type: "matching", points: 2,
               leftItems: ["1. HTML контроле", "2. Контроле за податке", "3. Серверске контроле", "4. Системске компоненте"],
               rightItems: [
@@ -457,7 +450,6 @@
               ],
               correct: [3, 4, 2, 1] },
             
-            // 207 - IIS moduli
             { id: 207, text: "Садашње верзије IIS сервера изграђене су на модуларној архитектури. Повежите називе модула са функцијама које обављају:", type: "matching", points: 2,
               leftItems: ["1. HTTP модули", "2. Безбедностни модули", "3. Модули за евиденцију и дијагностику", "4. Модули садржаја"],
               rightItems: [
@@ -468,7 +460,6 @@
               ],
               correct: [3, 4, 1, 2] },
 
-            // --- PITANJA IZ test_ADO_NET_1.html (po 1.5 poena) ---
             { id: 208, text: "Šta je ADO.NET?", type: "single", points: 1.5, options: [
                 "Jezgro .NET platforme",
                 "Grafička biblioteka",
@@ -962,7 +953,6 @@
                         correctAnswerText = `Tačan odgovor: ${escapeHtml(q.options[q.correct - 1])}`;
                     } else if (q.type === 'multiple') {
                         const correctTexts = q.correct.map(c => escapeHtml(q.options[c - 1]));
-                        const pointsPerCorrect = (q.points / q.correct.length).toFixed(2);
                         
                         let hasIncorrect = false;
                         if (userAnswer) {
@@ -1060,20 +1050,36 @@
             const resultScore = document.getElementById('resultScore');
             const resultFeedback = document.getElementById('resultFeedback');
             
-            resultSection.style.display = 'block';
-            resultScore.innerHTML = `${totalPoints.toFixed(2)} / ${maxPoints}`;
+            const percentage = maxPoints > 0 ? (totalPoints / maxPoints) * 100 : 0;
             
-            const percentage = (totalPoints / maximum/Points) * 100;
-            if (percentage >= 80) {
-                resultFeedback.innerHTML = '👍 Vrlo dobar(4) Vrlo dobro! Imate solidno znanje iz veb programiranja. 👍';
-            } 
-             else if (percentage >= 65) {
-                resultFeedback.innerHTML = '👍 Dobar(3) dobro! Imate solidno znanje iz veb programiranja. 👍';
+            let ocena = "";
+            let poruka = "";
+            
+            if (percentage >= 90) {
+                ocena = "Odličan (5)";
+                poruka = "🌟 Svaka čast! Izvanredno znanje iz veb programiranja. 🌟";
+            } else if (percentage >= 80) {
+                ocena = "Vrlo dobar (4)";
+                poruka = "👍 Vrlo dobro! Imate solidno znanje iz veb programiranja. 👍";
+            } else if (percentage >= 65) {
+                ocena = "Dobar (3)";
+                poruka = "👍 Dobro! Imate solidno znanje iz veb programiranja. 👍";
             } else if (percentage >= 50) {
-                resultFeedback.innerHTML = '📚 Dovoljan(2). Zadovoljavajući rezultat. Imate prostora za napredak. 📚';
+                ocena = "Dovoljan (2)";
+                poruka = "📚 Zadovoljavajući rezultat. Imate prostora za napredak. 📚";
             } else {
-                resultFeedback.innerHTML = '📖 Nedovoljan(1) Potrebno je više vežbe. Proučite gradivo. 📖';
+                ocena = "Nedovoljan (1)";
+                poruka = "📖 Potrebno je više vežbe. Proučite gradivo. 📖";
             }
+
+            resultSection.style.display = 'block';
+            resultScore.innerHTML = `
+                <div>Poeni: ${totalPoints.toFixed(2)} / ${maxPoints.toFixed(2)}</div>
+                <div style="font-size: 1.6rem; color: #2c3e50; margin-top: 8px;">Uspešnost: ${percentage.toFixed(2)}%</div>
+                <div style="font-size: 1.8rem; color: #667eea; margin-top: 8px;">Ocena: ${ocena}</div>
+            `;
+            
+            resultFeedback.innerHTML = poruka;
             
             document.querySelectorAll('input').forEach(input => {
                 input.disabled = true;
@@ -1116,9 +1122,9 @@
             if (timerInterval) {
                 clearInterval(timerInterval);
             }
-            timeLeft = 10 * 60;
+            timeLeft = 8 * 60;
             testFinished = false;
-            document.getElementById('timerDisplay').innerHTML = '10:00';
+            document.getElementById('timerDisplay').innerHTML = '08:00';
             document.getElementById('timerDisplay').style.color = '#ffd700';
             document.getElementById('resultSection').style.display = 'none';
             renderQuestions();
