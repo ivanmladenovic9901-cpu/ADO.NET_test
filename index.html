@@ -1064,12 +1064,10 @@
             resultScore.innerHTML = `${totalPoints.toFixed(2)} / ${maxPoints}`;
             
             const percentage = (totalPoints / maximum/Points) * 100;
-            if (percentage >= 85) {
-                resultFeedback.innerHTML = '🏆 Odličan(5)  Odličan rezultat! Izvanredno znanje iz veb programiranja! 🏆';
-            } else if (percentage >= 72) {
+            if (percentage >= 80) {
                 resultFeedback.innerHTML = '👍 Vrlo dobar(4) Vrlo dobro! Imate solidno znanje iz veb programiranja. 👍';
-            }
-             else if (percentage >= 60) {
+            } 
+             else if (percentage >= 65) {
                 resultFeedback.innerHTML = '👍 Dobar(3) dobro! Imate solidno znanje iz veb programiranja. 👍';
             } else if (percentage >= 50) {
                 resultFeedback.innerHTML = '📚 Dovoljan(2). Zadovoljavajući rezultat. Imate prostora za napredak. 📚';
@@ -1118,7 +1116,7 @@
             if (timerInterval) {
                 clearInterval(timerInterval);
             }
-            timeLeft = 8 * 60;
+            timeLeft = 10 * 60;
             testFinished = false;
             document.getElementById('timerDisplay').innerHTML = '10:00';
             document.getElementById('timerDisplay').style.color = '#ffd700';
